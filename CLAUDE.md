@@ -47,7 +47,14 @@ Recheck these when updating `vendor/v86` or `vendor/xterm`:
 
 ## Verifying
 
-Serve the page next to the journal as described in `README.md` and boot it
-in a browser: the prompt, `/journal`, `grep` and a deep link should work.
+There is no test suite and no CI on pull requests. Check syntax first:
+
+```bash
+node --check linux.js
+sh -n journal.sh
+```
+
+Then serve the page next to the journal as described in `README.md` and boot
+it in a browser: the prompt, `/journal`, `grep` and a deep link should work.
 After replacing a file in `vendor/`, serve on a new port or clear the cache;
 a reload on the same port can boot the old binary.
